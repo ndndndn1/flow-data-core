@@ -1,18 +1,103 @@
 {
-  "schema_version": "1.0.0",
-  "repository": "career-data-core",
+  "schema_version": "1.1.0",
+  "package_version": "0.2.0",
+  "repository": "flow-data-core",
   "modules": [
     {
       "id": "data-core",
-      "entrypoint": "POST /v1/run"
+      "module_ref": "flow-data-core/data-core@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "integer"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "records",
+          "fields"
+        ]
+      },
+      "schema_hash": "sha256:cad75be968e6a5ec9c2d4bec7723300b5665e969cedda9c34d4ddf1b5e3a4d54"
     },
     {
       "id": "workflow-core",
-      "entrypoint": "POST /v1/run"
+      "module_ref": "flow-data-core/workflow-core@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "step_count": {
+            "type": "integer"
+          },
+          "ordered_steps": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "step_count",
+          "ordered_steps"
+        ]
+      },
+      "schema_hash": "sha256:f545e5236b319a980cb4a23228fa5699af29ed9202d462b93f6f2390997acc47"
     }
   ],
   "contracts": {
-    "run": "career-service-core/contracts-core@1.0.0",
+    "run": "flow-service-core/contracts-core@0.2.0",
     "lineage": "OpenLineage 2.0.2"
   },
   "data_policy": "public-safe synthetic inputs only"
